@@ -1,23 +1,13 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-venv/
 .env
-
-# Project Specific
 downloads/
 TSMP3.exe
-TSMP3-Downloader.exe
 
 # Build
+/target/
 build/
 dist/
-*.spec
 *.log
 
 # System
 .DS_Store
 Thumbs.db
-
-/target/

@@ -12,7 +12,7 @@ Convierte audio de YouTube a MP3 en Windows 10 y 11 de 64 bits. El programa ocup
 
 ## Cambios desde v2.0.2
 
-El ejecutable pasó de 138.219.772 a 2.800.640 bytes, una reducción del **97,97 %**. La interfaz nativa de Windows y el motor en Rust sustituyen a Python, Node, yt-dlp y FFmpeg en la aplicación portable.
+El ejecutable pasó de 138.219.772 a 2.800.640 bytes, una reducción del **97,97 %**. La interfaz nativa de Windows y el motor en Rust se distribuyen en un solo ejecutable.
 
 El motor compartido con TSMP3 Play procesa WebM/Opus y M4A/AAC por bloques mientras descarga. Escribe un MP3 a 320 kbps con el título y el autor del vídeo en etiquetas ID3. La calidad depende de la fuente. Se necesita conexión a Internet y un vídeo disponible con audio compatible.
 
@@ -21,7 +21,7 @@ El motor compartido con TSMP3 Play procesa WebM/Opus y M4A/AAC por bloques mient
 Instala Rust estable para x64 MSVC, Visual Studio Build Tools con C++ y Windows SDK, CMake y NASM. El código del motor está incluido en `engine/`.
 
 ```powershell
-git clone --branch v3.0.0 --depth 1 https://github.com/joaquin018/tsmp3.git
+git clone --branch master --depth 1 https://github.com/joaquin018/tsmp3.git
 cd tsmp3
 .\build_windows.cmd
 .\run-tsmp3.cmd
@@ -33,4 +33,4 @@ La compilación genera `dist\TSMP3.exe` y `dist\SHA256SUMS.txt`. Puedes distribu
 
 La aplicación emplea [LAME](https://lame.sourceforge.io/) mediante mp3lame-encoder y mp3lame-sys, [libopus](https://opus-codec.org/), matroska-demuxer y Symphonia. Consulta los [avisos de terceros](licenses/) y las versiones fijadas en [Cargo.lock](Cargo.lock). Para recompilar con una biblioteca modificada puedes sustituir su dependencia mediante [patch de Cargo](https://doc.rust-lang.org/cargo/reference/overriding-dependencies.html) y ejecutar `cargo build --release`.
 
-La [versión 2.0.2](https://github.com/joaquin018/tsmp3/releases/tag/v2.0.2) y las herramientas Python siguen disponibles para quienes usan el flujo anterior.
+El código y el ejecutable de la [versión 2.0.2](https://github.com/joaquin018/tsmp3/releases/tag/v2.0.2) siguen disponibles en GitHub.

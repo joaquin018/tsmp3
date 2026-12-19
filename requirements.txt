@@ -1,6 +1,0 @@
-yt-dlp[default]>=2026.8.19
-rich
-customtkinter
-pillow
-requests
-pyinstaller
