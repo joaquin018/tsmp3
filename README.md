@@ -1,76 +1,36 @@
-# TSMP3 v2.0.2
+# TSMP3 v3.0.0
 
-Descarga audio de YouTube y conviértelo a MP3 con yt-dlp y FFmpeg.
+Convierte audio de YouTube a MP3 en Windows 10 y 11 de 64 bits. El programa ocupa **2,80 MB** y funciona con un único ejecutable portable.
 
-## Descargar para Windows
+[**Descargar TSMP3.exe**](https://github.com/joaquin018/tsmp3/releases/download/v3.0.0/TSMP3.exe) · [Sitio web](https://tsmp3.i7l.cl/) · [Verificar SHA-256](https://github.com/joaquin018/tsmp3/releases/download/v3.0.0/SHA256SUMS.txt)
 
-[Descargar TSMP3 v2.0.2](https://github.com/joaquin018/tsmp3/releases/download/v2.0.2/TSMP3.exe).
-El ejecutable incluye Python, yt-dlp/EJS, Node y FFmpeg. No requiere instalarlos
-por separado. Compatible con Windows 10/11 de 64 bits.
+1. Abre `TSMP3.exe`.
+2. Pega un enlace de YouTube, YouTube Music o Shorts y comprueba la miniatura.
+3. Pulsa **Descargar MP3**. El archivo se guarda en **Descargas**. Si el nombre ya existe, se añade un número.
 
-## Ejecutar en Windows
+<img src="web/tsmp3.png" alt="Ventana principal de TSMP3 v3" width="300">
 
-Requiere Python 3.12+ y Node.js 22+ o Deno 2.3+ disponibles en PATH.
+## Cambios desde v2.0.2
 
-Desde la raíz del repositorio:
+El ejecutable pasó de 138.219.772 a 2.800.640 bytes, una reducción del **97,97 %**. La interfaz nativa de Windows y el motor en Rust sustituyen a Python, Node, yt-dlp y FFmpeg en la aplicación portable.
 
-```powershell
-python -m venv venv
-.\venv\Scripts\python.exe -m pip install --upgrade -r requirements.txt
-.\venv\Scripts\python.exe gui_downloader.py
-```
+El motor compartido con TSMP3 Play procesa WebM/Opus y M4A/AAC por bloques mientras descarga. Escribe un MP3 a 320 kbps con el título y el autor del vídeo en etiquetas ID3. La calidad depende de la fuente. Se necesita conexión a Internet y un vídeo disponible con audio compatible.
 
-Después de instalar las dependencias, puedes abrir `run-tsmp3.cmd`.
-Los audios se guardan en Descargas; si esa carpeta no existe, se usa `downloads/`.
+## Compilar en Windows
 
-Para usar la interfaz de consola:
+Instala Rust estable para x64 MSVC, Visual Studio Build Tools con C++ y Windows SDK, CMake y NASM. El código del motor está incluido en `engine/`.
 
 ```powershell
-.\venv\Scripts\python.exe downloader.py
+git clone --branch v3.0.0 --depth 1 https://github.com/joaquin018/tsmp3.git
+cd tsmp3
+.\build_windows.cmd
+.\run-tsmp3.cmd
 ```
 
-La consola guarda los audios en `downloads/`.
+La compilación genera `dist\TSMP3.exe` y `dist\SHA256SUMS.txt`. Puedes distribuir el ejecutable por separado. El checksum de GitHub corresponde al binario publicado.
 
-## Cambios de v2.0.2
+## Componentes
 
-- Actualiza el requisito de yt-dlp a 2026.08.19 o posterior e incluye EJS.
-- Habilita los motores JavaScript Node y Deno cuando están disponibles.
-- Encuentra FFmpeg y FFprobe independientemente del directorio de ejecución.
-- Muestra el error concreto cuando una descarga falla.
+La aplicación emplea [LAME](https://lame.sourceforge.io/) mediante mp3lame-encoder y mp3lame-sys, [libopus](https://opus-codec.org/), matroska-demuxer y Symphonia. Consulta los [avisos de terceros](licenses/) y las versiones fijadas en [Cargo.lock](Cargo.lock). Para recompilar con una biblioteca modificada puedes sustituir su dependencia mediante [patch de Cargo](https://doc.rust-lang.org/cargo/reference/overriding-dependencies.html) y ejecutar `cargo build --release`.
 
-La descarga y conversión a MP3 de 320 kbps se verificaron con yt-dlp 2026.08.19.
-El bitrate de salida no mejora la calidad del audio original.
-
-## Estructura
-
-- `gui_downloader.py`: aplicación de escritorio con CustomTkinter.
-- `downloader.py`: interfaz de consola.
-- `download_config.py`: configuración compartida de JavaScript y FFmpeg.
-- `bin/`: FFmpeg y FFprobe para Windows.
-- `web/`: página de presentación estática; no realiza las descargas.
-- `run-tsmp3.cmd`: acceso a la aplicación desde el entorno Python local.
-
-## Actualizar el motor de descargas
-
-```powershell
-.\venv\Scripts\python.exe -m pip install --upgrade -r requirements.txt
-```
-
-El extra `yt-dlp[default]` instala la versión compatible de `yt-dlp-ejs`.
-La aplicación habilita Node o Deno cuando están disponibles y busca FFmpeg
-en `bin/`, independientemente del directorio desde el que se abra.
-
-## Compilar el ejecutable
-
-Con las dependencias de desarrollo instaladas, ejecuta:
-
-```powershell
-.\venv\Scripts\python.exe build_windows.py
-```
-
-Genera `dist/TSMP3.exe` con Node, FFmpeg y FFprobe incluidos. Los ejecutables
-conservan las dependencias con las que se compilaron: para actualizarlos,
-descarga una nueva release o vuelve a compilar.
-
-Referencias oficiales: [versiones de yt-dlp](https://github.com/yt-dlp/yt-dlp/releases/latest)
-y [requisitos JavaScript/EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS).
+La [versión 2.0.2](https://github.com/joaquin018/tsmp3/releases/tag/v2.0.2) y las herramientas Python siguen disponibles para quienes usan el flujo anterior.

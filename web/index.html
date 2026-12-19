@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TSMP3 — Descarga audio de YouTube</title>
-<meta name="description" content="TSMP3: descarga audio de YouTube en MP3 de alta calidad. Ligero, rápido y sin complicaciones.">
+<title>TSMP3 v3 — YouTube a MP3 para Windows</title>
+<meta name="description" content="Descarga TSMP3 v3 para Windows. Convierte audio de YouTube a MP3 a 320 kbps con un único ejecutable portable de 2,80 MB.">
 <meta name="theme-color" content="#0a0a0a">
-<meta property="og:title" content="TSMP3 — Descarga audio de YouTube">
-<meta property="og:description" content="Convierte videos de YouTube a MP3 en un solo clic. Sin anuncios, sin basura.">
+<meta property="og:title" content="TSMP3 v3 — YouTube a MP3 para Windows">
+<meta property="og:description" content="Un solo ejecutable de 2,80 MB para Windows. Pega el enlace y guarda el MP3 en Descargas.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <style>
@@ -70,26 +70,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:fl
 
 /* Screenshot / Demo area */
 .demo{margin-top:70px;position:relative}
-.demo-frame{position:relative;max-width:520px;margin:0 auto;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.03)}
-.demo-header{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}
-.demo-header .dot{width:10px;height:10px;border-radius:50%;background:#333}
-.demo-header .dot:nth-child(1){background:#ff5f57}
-.demo-header .dot:nth-child(2){background:#febc2e}
-.demo-header .dot:nth-child(3){background:#28c840}
-.demo-header .title{flex:1;text-align:center;font-size:12px;color:var(--text-dim);font-family:var(--mono)}
-.demo-body{padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.demo-body h2{font-size:18px;font-weight:700;margin-bottom:4px;letter-spacing:-0.3px}
-.demo-body .sub{color:var(--text-muted);font-size:13px}
-.demo-input{width:100%;max-width:340px;padding:12px 16px;border-radius:8px;border:1px solid var(--border);background:#111;color:var(--text);font-size:14px;outline:none;font-family:inherit}
-.demo-input::placeholder{color:var(--text-dim)}
-.demo-btn{width:100%;max-width:340px;padding:12px;border-radius:8px;border:none;background:#fff;color:#000;font-size:14px;font-weight:600;font-family:inherit;text-align:center}
-.demo-progress{width:100%;max-width:340px}
-.demo-progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:6px}
-.demo-progress-bar{height:6px;background:#1a1a1a;border-radius:3px;overflow:hidden}
-.demo-progress-fill{height:100%;width:67%;background:linear-gradient(90deg,#4ade80,#22c55e);border-radius:3px;position:relative}
-.demo-progress-fill::after{content:'';position:absolute;top:0;right:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2));animation:shimmer 2s infinite}
-@keyframes shimmer{0%{transform:translateX(100%)}100%{transform:translateX(-200%)}}
-
+.demo img{display:block;margin:auto;width:min(100%,360px);height:auto;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 24px 70px #0008}
 /* Features */
 .features{padding:100px 24px;background:linear-gradient(180deg,transparent 0%,rgba(74,222,128,0.02) 50%,transparent 100%)}
 .features-inner{max-width:1000px;margin:0 auto}
@@ -168,14 +149,14 @@ footer a:hover{color:var(--text)}
     <div class="orb orb-2"></div>
   </div>
   <div class="content">
-    <div class="badge"><span class="dot"></span> Disponible para Windows</div>
+    <div class="badge"><span class="dot"></span> TSMP3 v3 · Windows x64</div>
     <h1>YouTube a MP3,<br>sin complicaciones</h1>
-    <p class="subtitle">Descarga audio de YouTube en alta calidad. Sin anuncios, sin trackers, sin basura. Solo pega el link y listo.</p>
+    <p class="subtitle">Pega el enlace, comprueba la miniatura y guarda el MP3 en Descargas. Un solo archivo de 2,80 MB, sin instalación.</p>
     <div class="btn-group">
-      <a href="https://github.com/joaquin018/tsmp3/releases/download/v2.0.2/TSMP3.exe" class="btn btn-primary">
+      <a href="https://github.com/joaquin018/tsmp3/releases/download/v3.0.0/TSMP3.exe" class="btn btn-primary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Descargar ahora
-        <span class="tag" title="138,219,772 bytes">v2.0.2 · 138.2 MB</span>
+        <span class="tag" title="2.800.640 bytes">v3.0.0 · 2,80 MB</span>
       </a>
       <a href="https://github.com/joaquin018/tsmp3" class="btn btn-secondary" target="_blank" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -184,26 +165,7 @@ footer a:hover{color:var(--text)}
     </div>
 
     <div class="demo">
-      <div class="demo-frame">
-        <div class="demo-header">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="title">TSMP3</div>
-        </div>
-        <div class="demo-body">
-          <div>
-            <h2>YouTube to MP3</h2>
-            <p class="sub">Descarga audio</p>
-          </div>
-          <input class="demo-input" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" readonly>
-          <div class="demo-btn">Descargar MP3</div>
-          <div class="demo-progress">
-            <div class="demo-progress-label"><span>Descargando...</span><span>67% · 12.5 MB / 18.7 MB</span></div>
-            <div class="demo-progress-bar"><div class="demo-progress-fill"></div></div>
-          </div>
-        </div>
-      </div>
+      <img src="tsmp3.png" width="450" height="680" alt="Ventana de TSMP3 v3 con vista previa, campo para el enlace y botón Descargar MP3">
     </div>
   </div>
 </section>
@@ -214,35 +176,35 @@ footer a:hover{color:var(--text)}
     <div class="features-grid">
       <div class="feature">
         <div class="feature-icon">⚡</div>
-        <h3>Rápido y directo</h3>
-        <p>Pega un link de YouTube y obtén el MP3 en segundos. Sin pasos intermedios ni configuraciones complejas.</p>
+        <h3>Motor en Rust</h3>
+        <p>TSMP3 convierte el audio por bloques mientras lo descarga. No necesitas guardar el vídeo completo.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">🎵</div>
-        <h3>Calidad máxima</h3>
-        <p>Extrae el audio en la mejor calidad posible usando yt-dlp y ffmpeg. Sin compresiones arbitrarias.</p>
+        <h3>MP3 a 320 kbps</h3>
+        <p>El MP3 incluye el título y el autor del vídeo. La calidad depende del audio de origen.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
         </div>
         <h3>Portable</h3>
-        <p>138.2 MB con Python, Node y FFmpeg incluidos. Descarga y ejecuta, sin instalar dependencias por separado.</p>
+        <p>Copia TSMP3.exe a otro PC o a una memoria USB. Todo lo que necesita va dentro del ejecutable.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">🔒</div>
         <h3>Sin anuncios ni trackers</h3>
-        <p>100% código abierto. Sin publicidad, sin telemetría, sin conexiones sospechosas. Tú controlas todo.</p>
+        <p>La aplicación consulta YouTube directamente y convierte el audio en tu equipo.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">🖥️</div>
-        <h3>Interfaz moderna</h3>
-        <p>Interfaz oscura con CustomTkinter. Pega el enlace y descarga el audio desde una sola ventana.</p>
+        <h3>Vista previa</h3>
+        <p>Pega un enlace de YouTube, YouTube Music o Shorts para ver la miniatura antes de descargar.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">📁</div>
         <h3>Descargas automáticas</h3>
-        <p>Los archivos MP3 se guardan directamente en tu carpeta Downloads. Sin diálogos de guardar innecesarios.</p>
+        <p>Si ya tienes un MP3 con el mismo nombre en Descargas, TSMP3 añade un número para conservar ambos.</p>
       </div>
     </div>
   </div>
@@ -251,16 +213,16 @@ footer a:hover{color:var(--text)}
 <section class="info-bar">
   <div class="info-bar-inner">
     <div class="info-item">
-      <div class="num">138.2 MB</div>
+      <div class="num">2,80 MB</div>
       <div class="label">Tamaño</div>
     </div>
     <div class="info-item">
-      <div class="num">2.0.2</div>
+      <div class="num">3.0.0</div>
       <div class="label">Versión</div>
     </div>
     <div class="info-item">
-      <div class="num">100%</div>
-      <div class="label">Open Source</div>
+      <div class="num">320 kbps</div>
+      <div class="label">Salida MP3</div>
     </div>
   </div>
 </section>
@@ -274,9 +236,9 @@ footer a:hover{color:var(--text)}
       <div class="platform-icon">🪟</div>
       <div class="platform-info">
         <h4>Windows</h4>
-        <span>Windows 10/11 · 64-bit · 138.2 MB</span>
+        <span>Windows 10/11 · 64-bit · 2,80 MB</span>
       </div>
-      <a href="https://github.com/joaquin018/tsmp3/releases/download/v2.0.2/TSMP3.exe" class="platform-action">
+      <a href="https://github.com/joaquin018/tsmp3/releases/download/v3.0.0/TSMP3.exe" class="platform-action">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Descargar
       </a>
@@ -284,13 +246,13 @@ footer a:hover{color:var(--text)}
 
     <p class="version-note">
       ¿Buscas una versión anterior o el código fuente?
-      <a href="https://github.com/joaquin018/tsmp3/releases" target="_blank" rel="noopener">Ver todas las releases en GitHub →</a>
+      <a href="https://github.com/joaquin018/tsmp3/releases" target="_blank" rel="noopener">Ver versiones en GitHub →</a>
     </p>
   </div>
 </section>
 
 <footer>
-  <p>TSMP3 es software libre bajo licencia MIT. Código disponible en <a href="https://github.com/joaquin018/tsmp3" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p>Código fuente y licencias de terceros en <a href="https://github.com/joaquin018/tsmp3" target="_blank" rel="noopener">GitHub</a>.</p>
 </footer>
 
 </body>
