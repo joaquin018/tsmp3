@@ -207,10 +207,15 @@ pub mod mp4edit {
 pub(crate) mod remote {
     use super::*;
     use std::io::{self, Seek, SeekFrom};
+    use std::sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    };
     use symphonia::core::io::MediaSource;
 
     // El demuxer puede consultar índices al final del archivo y regresar al inicio.
     pub struct Remote {
+        pub(crate) rejected: Arc<AtomicBool>,
         agent: ureq::Agent,
         url: String,
         data: Vec<u8>,
@@ -222,6 +227,7 @@ pub(crate) mod remote {
     impl Remote {
         pub fn open(url: String) -> Result<Self, CoreError> {
             let mut source = Self {
+                rejected: Arc::default(),
                 agent: ureq::Agent::config_builder()
                     .timeout_global(Some(Duration::from_secs(20)))
                     .http_status_as_error(false)
@@ -265,7 +271,12 @@ pub(crate) mod remote {
                 return Ok(0);
             }
             if self.pos < self.start || self.pos - self.start >= self.data.len() as u64 {
-                self.fill().map_err(io::Error::other)?;
+                self.fill().map_err(|e| {
+                    if matches!(e, CoreError::Rejected) {
+                        self.rejected.store(true, Ordering::Relaxed);
+                    }
+                    io::Error::other(e)
+                })?;
             }
             let n = (&self.data[(self.pos - self.start) as usize..]).read(buf)?;
             self.pos += n as u64;

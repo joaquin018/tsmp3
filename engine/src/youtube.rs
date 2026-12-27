@@ -255,8 +255,9 @@ fn select(data: &Value) -> Result<AudioStream, Failure> {
 
 // Una sola sesión compartida. Si dos consultas detectan la misma sesión caducada,
 // la segunda reutiliza la renovación de la primera.
+static VISITOR: Mutex<Option<(Instant, String)>> = Mutex::new(None);
+
 fn visitor(context: &Value, expired: Option<&str>) -> Result<String, CoreError> {
-    static VISITOR: Mutex<Option<(Instant, String)>> = Mutex::new(None);
     let mut session = VISITOR.lock().unwrap();
     if let Some((at, id)) = session.as_ref() {
         if at.elapsed() < Duration::from_secs(3600) && expired != Some(id.as_str()) {
@@ -388,5 +389,7 @@ pub fn youtube_audio(url: String) -> Result<AudioStream, CoreError> {
 pub fn youtube_forget(url: String) {
     if let Some(id) = video_id(&url) {
         CACHE.lock().unwrap().remove(id);
+        // Un enlace nuevo con la misma sesión puede volver a fallar tras el primer bloque.
+        VISITOR.lock().unwrap().take();
     }
 }

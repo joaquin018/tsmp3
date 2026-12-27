@@ -6,13 +6,19 @@ use symphonia::core::io::MediaSource;
 
 pub fn from_youtube(stream: &AudioStream, output: impl Write + Seek) -> Result<(), CoreError> {
     let source = Remote::open(stream.url.clone())?;
-    encode(
+    // El demultiplexor puede ocultar el error de red o interpretarlo como fin de archivo.
+    let rejected = source.rejected.clone();
+    let result = encode(
         Box::new(source),
         &stream.ext,
         output,
         &stream.title,
         &stream.artist,
-    )
+    );
+    if rejected.load(std::sync::atomic::Ordering::Relaxed) {
+        return Err(CoreError::Rejected);
+    }
+    result
 }
 
 fn syncsafe(n: usize) -> [u8; 4] {

@@ -1,8 +1,8 @@
-# TSMP3 v3.0.0
+# TSMP3 v3.01
 
 Convierte audio de YouTube a MP3 en Windows 10 y 11 de 64 bits. El programa ocupa **2,80 MB** y funciona con un único ejecutable portable.
 
-[**Descargar TSMP3.exe**](https://github.com/joaquin018/tsmp3/releases/download/v3.0.0/TSMP3.exe) · [Sitio web](https://tsmp3.i7l.cl/) · [Verificar SHA-256](https://github.com/joaquin018/tsmp3/releases/download/v3.0.0/SHA256SUMS.txt)
+[**Descargar TSMP3.exe**](https://github.com/joaquin018/tsmp3/releases/download/v3.01/TSMP3.exe) · [Sitio web](https://tsmp3.i7l.cl/) · [Verificar SHA-256](https://github.com/joaquin018/tsmp3/releases/download/v3.01/SHA256SUMS.txt)
 
 1. Abre `TSMP3.exe`.
 2. Pega un enlace de YouTube, YouTube Music o Shorts y comprueba la miniatura.
@@ -10,9 +10,13 @@ Convierte audio de YouTube a MP3 en Windows 10 y 11 de 64 bits. El programa ocup
 
 <img src="web/tsmp3.png" alt="Ventana principal de TSMP3 v3" width="300">
 
+## Novedades de v3.01
+
+Si YouTube rechaza el enlace durante la conversión, TSMP3 renueva la sesión y vuelve a intentarlo una vez. Así evita guardar un MP3 incompleto cuando se interrumpe la descarga por ese motivo.
+
 ## Cambios desde v2.0.2
 
-El ejecutable pasó de 138.219.772 a 2.800.640 bytes, una reducción del **97,97 %**. La interfaz nativa de Windows y el motor en Rust se distribuyen en un solo ejecutable.
+El ejecutable pasó de 138.219.772 a 2.801.152 bytes, una reducción del **97,97 %**. La interfaz nativa de Windows y el motor en Rust se distribuyen en un solo ejecutable.
 
 El motor compartido con TSMP3 Play procesa WebM/Opus y M4A/AAC por bloques mientras descarga. Escribe un MP3 a 320 kbps con el título y el autor del vídeo en etiquetas ID3. La calidad depende de la fuente. Se necesita conexión a Internet y un vídeo disponible con audio compatible.
 
